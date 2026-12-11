@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { LoadingOverlay } from "@/components/LoadingOverlay";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -10,9 +11,12 @@ export default function LoginPage() {
   const [phone, setPhone] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const submissionInProgress = useRef(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submissionInProgress.current) return;
+    submissionInProgress.current = true;
     setError(null);
     setLoading(true);
     try {
@@ -35,12 +39,18 @@ export default function LoginPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {
+      submissionInProgress.current = false;
       setLoading(false);
     }
   }
 
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-white via-white to-green-50 px-4 py-10 sm:px-6 sm:py-14">
+    <main aria-busy={loading} className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-white via-white to-green-50 px-4 py-10 sm:px-6 sm:py-14">
+      <LoadingOverlay
+        open={loading}
+        title="Sedang masuk..."
+        message="Kami sedang memeriksa data akunmu. Mohon tunggu dan jangan kirim ulang."
+      />
       <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-green-100/70 blur-3xl" />
       <div className="card relative w-full max-w-md overflow-hidden rounded-[1.75rem] p-6 shadow-[0_25px_70px_-40px_rgba(21,128,61,0.45)] sm:p-9">
         <div className="mb-7">
