@@ -10,7 +10,14 @@ const schema = z.object({
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
-  const parsed = schema.safeParse(body);
+  const normalizedBody = body && typeof body === "object"
+    ? {
+        ...body,
+        email: typeof body.email === "string" ? body.email.trim().toLowerCase() : body.email,
+        phone: typeof body.phone === "string" ? body.phone.trim() : body.phone,
+      }
+    : body;
+  const parsed = schema.safeParse(normalizedBody);
   if (!parsed.success) {
     return Response.json({ error: "Invalid input" }, { status: 400 });
   }
