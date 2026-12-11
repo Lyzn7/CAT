@@ -73,6 +73,22 @@ export default async function ResultPage({
   const totalMax = totalQuestions * 5;
   const questionsById = new Map(sessionQuestions.map((q) => [q.id, q]));
   const answersByQuestion = new Map(session.answers.map((answer) => [answer.questionId, answer]));
+  const answerCounts = sessionQuestions.reduce(
+    (counts, question) => {
+      const answer = answersByQuestion.get(question.id);
+      const selected = question.options.find((option) => option.id === answer?.optionId);
+
+      if (!selected) {
+        counts.unanswered += 1;
+      } else if (question.type === "MULTIPLE_CHOICE") {
+        if (selected.isCorrect) counts.correct += 1;
+        else counts.wrong += 1;
+      }
+
+      return counts;
+    },
+    { correct: 0, wrong: 0, unanswered: 0 },
+  );
   const showReview = session.status !== "IN_PROGRESS";
 
   return (
@@ -83,22 +99,40 @@ export default async function ResultPage({
           <p className="text-sm text-zinc-600">{session.package.name}</p>
         </div>
 
-        <div className="card p-6 space-y-3">
-          <div className="text-sm text-zinc-600">Status</div>
-          <div className="text-lg font-semibold">
-            {session.status === "SUBMITTED"
-              ? "Selesai"
-              : session.status === "EXPIRED"
-              ? "Habis Waktu"
-              : "Sedang Berlangsung"}
+        <div className="card p-6 space-y-5">
+          <div>
+            <div className="text-sm text-zinc-600">Status</div>
+            <div className="text-lg font-semibold">
+              {session.status === "SUBMITTED"
+                ? "Selesai"
+                : session.status === "EXPIRED"
+                ? "Habis Waktu"
+                : "Sedang Berlangsung"}
+            </div>
           </div>
-          <div className="text-sm text-zinc-600">Skor Total</div>
-          <div className="text-4xl font-bold tracking-tight">
-            {session.totalScore}{" "}
-            <span className="text-lg font-normal text-zinc-500">/ {totalMax}</span>
+          <div>
+            <div className="text-sm text-zinc-600">Skor Total</div>
+            <div className="text-4xl font-bold tracking-tight">
+              {session.totalScore}{" "}
+              <span className="text-lg font-normal text-zinc-500">/ {totalMax}</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-3 border-t border-zinc-100 pt-5 sm:grid-cols-3">
+            <div className="rounded-2xl bg-emerald-50 p-4">
+              <div className="text-2xl font-bold text-emerald-800">{answerCounts.correct}</div>
+              <div className="mt-1 text-sm font-medium text-emerald-900">Benar</div>
+            </div>
+            <div className="rounded-2xl bg-rose-50 p-4">
+              <div className="text-2xl font-bold text-rose-800">{answerCounts.wrong}</div>
+              <div className="mt-1 text-sm font-medium text-rose-900">Salah</div>
+            </div>
+            <div className="rounded-2xl bg-amber-50 p-4">
+              <div className="text-2xl font-bold text-amber-800">{answerCounts.unanswered}</div>
+              <div className="mt-1 text-sm font-medium text-amber-900">Belum dijawab</div>
+            </div>
           </div>
           <div className="text-xs text-zinc-500">
-            Soal terjawab {session.answers.length} dari {totalQuestions}
+            Benar dan salah dihitung dari soal pilihan ganda. Soal terjawab {sessionQuestions.length - answerCounts.unanswered} dari {totalQuestions}.
           </div>
         </div>
 
@@ -154,12 +188,15 @@ export default async function ResultPage({
                   <div className="space-y-1 text-sm">
                     <p>
                       Jawabanmu: {selected ? `${String.fromCharCode(65 + selected.order)}. ${selected.text}` : "Belum dijawab"}
-                      {selected && (
+                      {selected && question.type === "MULTIPLE_CHOICE" && (
                         <span className={isCorrect ? "ml-2 text-emerald-700" : "ml-2 text-red-700"}>
                           {isCorrect ? "Benar" : "Belum tepat"}
                         </span>
                       )}
                     </p>
+                    {selected && question.type === "LIKERT" && (
+                      <p className="text-zinc-500">Jawaban tercatat</p>
+                    )}
                     {correct && (
                       <p className="text-emerald-800">
                         Jawaban benar: {String.fromCharCode(65 + correct.order)}. {correct.text}
