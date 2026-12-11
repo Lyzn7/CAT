@@ -21,8 +21,16 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, phone }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "Gagal login");
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(
+          data?.error ||
+            (res.status >= 500
+              ? "Server sedang bermasalah saat login. Coba lagi sebentar."
+              : "Email atau nomor telepon tidak cocok."),
+        );
+      }
+      if (!data?.ok) throw new Error("Server mengirim respons login yang tidak lengkap. Coba lagi.");
       router.push("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
