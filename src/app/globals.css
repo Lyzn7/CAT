@@ -16,30 +16,32 @@ body {
 
 .input {
   width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid #d4d4d8;
+  border-radius: 0.75rem;
+  border: 1px solid #d1e7d4;
   background: #ffffff;
-  padding: 0.5rem 0.75rem;
+  padding: 0.65rem 0.85rem;
   font-size: 0.875rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 .input:focus {
   outline: none;
-  border-color: #18181b;
-  box-shadow: 0 0 0 2px #18181b;
+  border-color: #16803b;
+  box-shadow: 0 0 0 3px #dcfce7;
 }
 
 .label {
   display: block;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #27272a;
+  color: #173b28;
   margin-bottom: 0.25rem;
 }
 
 .card {
   background: #ffffff;
-  border: 1px solid #e4e4e7;
-  border-radius: 0.75rem;
+  border: 1px solid #e0eee1;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px -22px rgb(21 128 61 / 35%);
 }
 
 .btn,
@@ -58,23 +60,23 @@ body {
   border: 1px solid transparent;
 }
 .btn-primary {
-  background: #18181b;
+  background: linear-gradient(110deg, #65bd28, #15803d 55%, #075b36);
   color: #ffffff;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #27272a;
+  filter: brightness(1.06);
 }
 .btn-primary:disabled {
-  background: #d4d4d8;
+  background: #bbd4c1;
   cursor: not-allowed;
 }
 .btn-secondary {
   background: #ffffff;
-  color: #18181b;
-  border-color: #d4d4d8;
+  color: #166534;
+  border-color: #b7d8bc;
 }
 .btn-secondary:hover:not(:disabled) {
-  background: #f4f4f5;
+  background: #f0fdf4;
 }
 .btn-danger {
   background: #dc2626;

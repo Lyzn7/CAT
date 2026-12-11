@@ -8,8 +8,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "CAT Ujian Online",
-  description: "Aplikasi Computer Assisted Test (CAT) Ujian Online",
+  title: "CAT Ujian Online by Nadistore",
+  description: "Aplikasi Computer Assisted Test (CAT) Ujian Online by Nadistore",
 };
 
 export default function RootLayout({

@@ -13,19 +13,24 @@ export default async function AdminLayout({
   if (!admin) return <>{children}</>;
 
   return (
-    <div className="flex-1 flex">
-      <aside className="w-56 border-r border-zinc-200 bg-white p-4 space-y-1">
-        <div className="px-2 py-2 mb-2">
-          <div className="font-semibold">Admin Panel</div>
-          <div className="text-xs text-zinc-500 truncate">{admin.email}</div>
+    <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+      <aside className="border-b border-green-100 bg-white p-3 lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:p-4">
+        <div className="mb-2 flex items-center justify-between gap-3 px-2 py-2 lg:mb-4 lg:block">
+          <div>
+            <div className="font-bold tracking-tight text-emerald-950">Admin Panel</div>
+            <div className="max-w-40 truncate text-xs text-zinc-500 lg:max-w-full">{admin.email}</div>
+          </div>
+          <div className="lg:hidden"><AdminLogoutButton /></div>
         </div>
-        <NavLink href="/admin">Dashboard</NavLink>
-        <NavLink href="/admin/categories">Kategori</NavLink>
-        <NavLink href="/admin/questions">Soal</NavLink>
-        <NavLink href="/admin/packages">Paket</NavLink>
-        <NavLink href="/admin/pins">PIN Peserta</NavLink>
-        <NavLink href="/admin/results">Hasil Ujian</NavLink>
-        <div className="pt-3">
+        <nav aria-label="Navigasi admin" className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+          <NavLink href="/admin">Dashboard</NavLink>
+          <NavLink href="/admin/categories">Kategori</NavLink>
+          <NavLink href="/admin/questions">Soal</NavLink>
+          <NavLink href="/admin/packages">Paket</NavLink>
+          <NavLink href="/admin/pins">PIN Peserta</NavLink>
+          <NavLink href="/admin/results">Hasil Ujian</NavLink>
+        </nav>
+        <div className="hidden pt-4 lg:block">
           <AdminLogoutButton />
         </div>
       </aside>
@@ -38,7 +43,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className="block px-3 py-2 rounded-md text-sm text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900"
+      className="block shrink-0 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-zinc-700 transition hover:bg-green-50 hover:text-green-900 lg:shrink lg:whitespace-normal"
     >
       {children}
     </Link>

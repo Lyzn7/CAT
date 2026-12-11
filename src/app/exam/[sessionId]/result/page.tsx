@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireParticipant } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { finalizeSession, isExpired } from "@/lib/exam";
+import { QuestionContent } from "@/components/QuestionContent";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +55,10 @@ export default async function ResultPage({
   // Compute max per category from question types in the session
   const sessionQuestions = await prisma.question.findMany({
     where: { id: { in: order } },
-    include: { category: true },
+    include: {
+      category: true,
+      options: { orderBy: { order: "asc" } },
+    },
   });
   for (const q of sessionQuestions) {
     const existing = perCategory[q.category.id] ?? {
@@ -67,6 +71,9 @@ export default async function ResultPage({
     perCategory[q.category.id] = existing;
   }
   const totalMax = totalQuestions * 5;
+  const questionsById = new Map(sessionQuestions.map((q) => [q.id, q]));
+  const answersByQuestion = new Map(session.answers.map((answer) => [answer.questionId, answer]));
+  const showReview = session.status !== "IN_PROGRESS";
 
   return (
     <main className="flex-1">
@@ -108,9 +115,9 @@ export default async function ResultPage({
                       {c.score} / {c.max} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2 bg-zinc-100 rounded-full overflow-hidden">
+          <div className="h-2 overflow-hidden rounded-full bg-green-100">
                     <div
-                      className="h-full bg-zinc-900"
+                      className="h-full rounded-full bg-gradient-to-r from-lime-500 to-green-700"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -119,6 +126,57 @@ export default async function ResultPage({
             })}
           </div>
         </div>
+
+        {showReview && (
+          <section className="space-y-4">
+            <div>
+              <h2 className="text-xl font-bold">Pembahasan Soal</h2>
+              <p className="text-sm text-zinc-600">
+                Tinjau jawabanmu dan pelajari pembahasan setiap soal.
+              </p>
+            </div>
+            {order.map((questionId, index) => {
+              const question = questionsById.get(questionId);
+              if (!question) return null;
+              const answer = answersByQuestion.get(questionId);
+              const selected = question.options.find((option) => option.id === answer?.optionId);
+              const correct = question.options.find((option) => option.isCorrect);
+              const isCorrect = Boolean(correct && selected?.id === correct.id);
+
+              return (
+                <article key={question.id} className="card p-5 space-y-3">
+                  <div className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+                    Soal {index + 1} · {question.category.name}
+                  </div>
+                  <div className="font-medium">
+                    <QuestionContent text={question.text} />
+                  </div>
+                  <div className="space-y-1 text-sm">
+                    <p>
+                      Jawabanmu: {selected ? `${String.fromCharCode(65 + selected.order)}. ${selected.text}` : "Belum dijawab"}
+                      {selected && (
+                        <span className={isCorrect ? "ml-2 text-emerald-700" : "ml-2 text-red-700"}>
+                          {isCorrect ? "Benar" : "Belum tepat"}
+                        </span>
+                      )}
+                    </p>
+                    {correct && (
+                      <p className="text-emerald-800">
+                        Jawaban benar: {String.fromCharCode(65 + correct.order)}. {correct.text}
+                      </p>
+                    )}
+                  </div>
+                  {question.explanation && (
+                    <div className="border-t border-zinc-200 pt-3">
+                      <div className="text-sm font-semibold mb-1">Pembahasan</div>
+                      <p className="text-sm text-zinc-700 whitespace-pre-wrap">{question.explanation}</p>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </section>
+        )}
 
         <Link href="/dashboard" className="btn-secondary">
           &larr; Kembali ke Dashboard

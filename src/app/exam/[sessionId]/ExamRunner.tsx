@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { QuestionContent } from "@/components/QuestionContent";
 
 type Option = { id: string; text: string; order: number };
 type Question = {
@@ -146,7 +147,7 @@ export function ExamRunner({ sessionId }: { sessionId: string }) {
 
   return (
     <div className="flex-1 flex flex-col">
-      <header className="border-b border-zinc-200 bg-white sticky top-0 z-10">
+      <header className="sticky top-0 z-10 border-b border-green-100 bg-white/95 backdrop-blur">
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4 flex-wrap">
           <div>
             <div className="font-semibold">{data.session.packageName}</div>
@@ -176,8 +177,8 @@ export function ExamRunner({ sessionId }: { sessionId: string }) {
                 {current.category.name} &middot;{" "}
                 {current.type === "LIKERT" ? "Skala Likert (1-5)" : "Pilihan Ganda"}
               </div>
-              <div className="text-base sm:text-lg font-medium whitespace-pre-wrap">
-                {current.text}
+              <div className="text-base sm:text-lg font-medium">
+                <QuestionContent text={current.text} />
               </div>
             </div>
 
@@ -190,14 +191,14 @@ export function ExamRunner({ sessionId }: { sessionId: string }) {
                     onClick={() => selectOption(o.id)}
                     className={`w-full text-left card p-4 transition flex gap-3 items-start ${
                       selected
-                        ? "border-zinc-900 ring-2 ring-zinc-900"
-                        : "hover:border-zinc-400"
+                        ? "border-green-700 ring-2 ring-green-600/70"
+                        : "hover:border-green-300"
                     }`}
                   >
                     <span
                       className={`shrink-0 w-7 h-7 rounded-full border flex items-center justify-center text-xs font-semibold ${
                         selected
-                          ? "bg-zinc-900 text-white border-zinc-900"
+                          ? "border-green-700 bg-green-700 text-white"
                           : "border-zinc-300 text-zinc-700"
                       }`}
                     >
@@ -241,10 +242,10 @@ export function ExamRunner({ sessionId }: { sessionId: string }) {
                     onClick={() => setCurrentIdx(i)}
                     className={`h-8 text-xs rounded font-medium transition ${
                       isCurrent
-                        ? "bg-zinc-900 text-white"
+                        ? "bg-green-700 text-white"
                         : answered
-                        ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
-                        : "bg-white border border-zinc-300 text-zinc-700 hover:bg-zinc-100"
+                        ? "border border-emerald-300 bg-emerald-100 text-emerald-900"
+                        : "border border-zinc-300 bg-white text-zinc-700 hover:border-green-300 hover:bg-green-50"
                     }`}
                   >
                     {i + 1}
@@ -262,7 +263,7 @@ export function ExamRunner({ sessionId }: { sessionId: string }) {
                 Belum
               </div>
               <div>
-                <span className="inline-block w-3 h-3 align-middle bg-zinc-900 rounded mr-1" />
+                <span className="mr-1 inline-block h-3 w-3 align-middle rounded bg-green-700" />
                 Saat ini
               </div>
             </div>

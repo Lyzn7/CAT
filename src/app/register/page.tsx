@@ -33,13 +33,21 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md bg-white border border-zinc-200 rounded-xl p-8 space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold">Daftar Peserta</h1>
-          <p className="text-sm text-zinc-600 mt-1">
-            Cukup nama, email, dan no telpon.
-          </p>
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-white via-white to-green-50 px-4 py-10 sm:px-6 sm:py-14">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-lime-100/80 blur-3xl" />
+      <div className="card relative w-full max-w-md overflow-hidden rounded-[1.75rem] p-6 shadow-[0_25px_70px_-40px_rgba(21,128,61,0.45)] sm:p-9">
+        <div className="mb-7">
+          <Link href="/" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-green-800 hover:text-green-950">
+            <span aria-hidden="true">←</span> Beranda
+          </Link>
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-green-800">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="9" cy="8" r="4" />
+              <path d="M2.5 21a6.5 6.5 0 0 1 13 0m3-13v8m-4-4h8" />
+            </svg>
+          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-emerald-950 sm:text-3xl">Daftar Peserta</h1>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Buat akun dengan nama, email, dan nomor telepon.</p>
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
           <Field label="Nama Lengkap">
@@ -74,21 +82,21 @@ export default function RegisterPage() {
             />
           </Field>
           {error && (
-            <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
               {error}
             </div>
           )}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-zinc-900 text-white rounded-lg py-2.5 font-medium hover:bg-zinc-800 disabled:bg-zinc-300"
+            className="btn-primary w-full py-3"
           >
             {loading ? "Mendaftar..." : "Daftar"}
           </button>
         </form>
         <div className="text-sm text-zinc-600 text-center">
           Sudah punya akun?{" "}
-          <Link href="/login" className="underline hover:text-zinc-900">
+          <Link href="/login" className="font-semibold text-green-800 hover:text-green-950">
             Login
           </Link>
         </div>
@@ -100,7 +108,7 @@ export default function RegisterPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-sm font-medium text-zinc-800 mb-1">{label}</span>
+      <span className="label">{label}</span>
       {children}
     </label>
   );

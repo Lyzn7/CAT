@@ -32,15 +32,25 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md bg-white border border-zinc-200 rounded-xl p-8 space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold">Login Peserta</h1>
-          <p className="text-sm text-zinc-600 mt-1">Pakai email & no telpon.</p>
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-white via-white to-green-50 px-4 py-10 sm:px-6 sm:py-14">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-green-100/70 blur-3xl" />
+      <div className="card relative w-full max-w-md overflow-hidden rounded-[1.75rem] p-6 shadow-[0_25px_70px_-40px_rgba(21,128,61,0.45)] sm:p-9">
+        <div className="mb-7">
+          <Link href="/" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-green-800 hover:text-green-950">
+            <span aria-hidden="true">←</span> Beranda
+          </Link>
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-green-800">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="4" y="10" width="16" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+            </svg>
+          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-emerald-950 sm:text-3xl">Login Peserta</h1>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Masuk dengan email dan nomor telepon yang terdaftar.</p>
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
           <label className="block">
-            <span className="block text-sm font-medium text-zinc-800 mb-1">Email</span>
+            <span className="label">Email</span>
             <input
               required
               type="email"
@@ -51,7 +61,7 @@ export default function LoginPage() {
             />
           </label>
           <label className="block">
-            <span className="block text-sm font-medium text-zinc-800 mb-1">No Telpon</span>
+            <span className="label">Nomor telepon</span>
             <input
               required
               type="tel"
@@ -62,21 +72,21 @@ export default function LoginPage() {
             />
           </label>
           {error && (
-            <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
               {error}
             </div>
           )}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-zinc-900 text-white rounded-lg py-2.5 font-medium hover:bg-zinc-800 disabled:bg-zinc-300"
+            className="btn-primary w-full py-3"
           >
             {loading ? "Memproses..." : "Login"}
           </button>
         </form>
         <div className="text-sm text-zinc-600 text-center">
           Belum punya akun?{" "}
-          <Link href="/register" className="underline hover:text-zinc-900">
+          <Link href="/register" className="font-semibold text-green-800 hover:text-green-950">
             Daftar
           </Link>
         </div>
